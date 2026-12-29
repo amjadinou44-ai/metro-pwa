@@ -1,0 +1,324 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: #e5edf7;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #123047 0, #0b1220 42rem);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: #67e8f9;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-header,
+main,
+footer {
+  width: min(100% - 2rem, 760px);
+  margin-inline: auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.brand,
+.header-actions,
+.section-heading,
+.departure-actions,
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand h1,
+.brand p,
+.section-heading h2,
+.section-heading p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+}
+
+.brand p,
+.muted {
+  color: #9fb2c8;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.connection-status {
+  color: #9fb2c8;
+  font-size: 0.85rem;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid #24364b;
+  border-radius: 1rem;
+  background: rgb(15 23 42 / 88%);
+  box-shadow: 0 18px 45px rgb(0 0 0 / 18%);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #c8d5e5;
+}
+
+.search-row {
+  align-items: stretch;
+}
+
+input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #38506b;
+  border-radius: 0.7rem;
+  background: #0b1220;
+  color: #f8fafc;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.checkbox-label input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #22d3ee;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.button.primary {
+  background: #22d3ee;
+  color: #082f49;
+}
+
+.button.secondary {
+  border-color: #38506b;
+  background: #162338;
+  color: #e5edf7;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.status,
+.muted {
+  color: #9fb2c8;
+  font-size: 0.92rem;
+}
+
+.status {
+  margin-bottom: 0;
+}
+
+.station-list,
+.departure-list,
+.favorites-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.station-button,
+.favorite-open {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #2b425c;
+  border-radius: 0.75rem;
+  background: #111e31;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+
+.station-button strong,
+.station-button small,
+.favorite-open strong,
+.favorite-open small {
+  display: block;
+}
+
+.station-button small,
+.favorite-open small {
+  margin-top: 0.25rem;
+  color: #9fb2c8;
+}
+
+.favorite-item {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.favorite-open {
+  flex: 1;
+}
+
+.favorite-remove {
+  padding-inline: 0.8rem;
+}
+
+.section-heading {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.departure-actions {
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.departure-actions .status {
+  flex-basis: 100%;
+}
+
+.departure-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid #2b425c;
+  border-radius: 0.85rem;
+  background: #111e31;
+}
+
+.line-badge {
+  display: grid;
+  place-items: center;
+  min-width: 3.4rem;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.65rem;
+  background: #164e63;
+  color: #fff;
+  font-weight: 900;
+}
+
+.departure-time {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.departure-destination {
+  margin: 0.15rem 0;
+}
+
+.departure-meta,
+.departure-alert {
+  color: #9fb2c8;
+  font-size: 0.88rem;
+}
+
+.departure-alert {
+  margin-top: 0.45rem;
+  color: #fcd34d;
+}
+
+.departure-status.cancelled {
+  color: #fca5a5;
+}
+
+.departure-status.delayed {
+  color: #fcd34d;
+}
+
+.departure-status.realtime {
+  color: #6ee7b7;
+}
+
+footer {
+  padding-block: 1rem 2rem;
+  color: #9fb2c8;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .app-header,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+
+  .search-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .section-heading .button {
+    width: 100%;
+  }
+}
