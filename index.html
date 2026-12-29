@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="Prochains passages de métro dans le monde avec des données publiques Transitous.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Metro Mondial</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon.svg" alt="" width="48" height="48">
+        <div>
+          <h1>Metro Mondial</h1>
+          <p>Horaires de métro dans le monde</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="connection-status" class="connection-status">En ligne</span>
+        <button id="install-button" class="button secondary" type="button" hidden>Installer</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="search-title">
+        <h2 id="search-title">Trouver une station</h2>
+        <form id="search-form" role="search">
+          <label for="station-search">Station, ligne ou ville</label>
+          <div class="search-row">
+            <input id="station-search" name="station" type="search" minlength="2" placeholder="Ex. Châtelet, Bank, Frankfurt Hauptwache" autocomplete="off" required>
+            <button class="button primary" type="submit">Rechercher</button>
+          </div>
+        </form>
+        <label class="checkbox-label" for="metro-only">
+          <input id="metro-only" type="checkbox" checked>
+          Métro uniquement
+        </label>
+        <p id="search-status" class="status" role="status" aria-live="polite">Recherche dans les données ouvertes Transitous.</p>
+        <ul id="station-results" class="station-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="favorites-title">
+        <h2 id="favorites-title">Favoris</h2>
+        <div id="favorites-list" class="favorites-list"></div>
+      </section>
+
+      <section id="departures-section" class="panel" aria-labelledby="station-name" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="station-name"></h2>
+            <p id="station-meta" class="muted"></p>
+          </div>
+          <button id="favorite-toggle" class="button secondary" type="button">☆ Ajouter aux favoris</button>
+        </div>
+        <div class="departure-actions">
+          <button id="refresh-button" class="button primary" type="button">Actualiser</button>
+          <button id="show-all-button" class="button secondary" type="button" hidden>Afficher tous les transports</button>
+          <span id="departure-status" class="status" role="status" aria-live="polite"></span>
+        </div>
+        <ul id="departure-list" class="departure-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Données : <a href="https://transitous.org/sources/" target="_blank" rel="noopener">sources Transitous</a>
+        · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      </p>
+      <p>
+        Projet open source et non commercial ·
+        <a href="https://github.com/amjadinou44-ai/metro-pwa" target="_blank" rel="noopener">Code et contact</a>
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
